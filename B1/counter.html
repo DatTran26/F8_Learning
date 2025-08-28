@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Counter App</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    function App(){
+      const [count,setCount]=React.useState(0)
+      return (
+        <div>
+          <h2>Counter</h2>
+          <h3 className={count>0?"positive":count<0?"negative":"zero"}>{count}</h3>
+          <p>{count>0?"Dương":count<0?"Âm":"Bằng không"}</p>
+          <button onClick={()=>setCount(count+1)}>+1</button>
+          <button onClick={()=>setCount(count-1)}>-1</button>
+          <button onClick={()=>setCount(0)}>Reset</button>
+        </div>
+      )
+    }
+    ReactDOM.render(<App/>,document.getElementById("root"))
+  </script>
+</body>
+</html>

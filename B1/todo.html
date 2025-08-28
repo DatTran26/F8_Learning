@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Todo App</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    let id=0
+    function App(){
+      const [task,setTask]=React.useState("")
+      const [list,setList]=React.useState([])
+
+      function addTask(e){
+        e.preventDefault()
+        if(task.trim()!==""){
+          setList([...list,{id:id++,text:task,done:false}])
+          setTask("")
+        }
+      }
+      function toggle(id){
+        setList(list.map(x=>x.id===id?{...x,done:!x.done}:x))
+      }
+      function remove(id){
+        setList(list.filter(x=>x.id!==id))
+      }
+      let doneCount=list.filter(x=>x.done).length
+      return(
+        <div>
+          <h2>Todo List</h2>
+          <form onSubmit={addTask}>
+            <input value={task} onChange={e=>setTask(e.target.value)} placeholder="Nhập task..."/>
+            <button>Thêm</button>
+          </form>
+          {list.length===0?<p>Chưa có task nào. Hãy thêm task đầu tiên!</p>:
+          <ul>
+            {list.map(t=>
+              <li key={t.id}>
+                <input type="checkbox" checked={t.done} onChange={()=>toggle(t.id)}/>
+                <span style={{textDecoration:t.done?"line-through":"none"}}>{t.text}</span>
+                <button onClick={()=>remove(t.id)}>Xóa</button>
+              </li>
+            )}
+          </ul>}
+          <p>Tổng: {list.length} | Hoàn thành: {doneCount} | Còn lại: {list.length-doneCount}</p>
+        </div>
+      )
+    }
+    ReactDOM.render(<App/>,document.getElementById("root"))
+  </script>
+</body>
+</html>

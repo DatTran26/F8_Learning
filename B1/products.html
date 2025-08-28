@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Products</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    function App(){
+      const [posts,setPosts]=React.useState([])
+      const [loading,setLoading]=React.useState(true)
+      const [popup,setPopup]=React.useState(null)
+      React.useEffect(()=>{
+        fetch("https://jsonplaceholder.typicode.com/posts?_limit=12")
+        .then(r=>r.json())
+        .then(d=>{setPosts(d);setLoading(false)})
+      },[])
+      if(loading) return <p>Loading...</p>
+      return(
+        <div>
+          <h2>Product List</h2>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:"10px"}}>
+            {posts.map(p=>
+              <div key={p.id} style={{border:"1px solid #ccc",padding:"10px"}}>
+                <h4>{p.title.charAt(0).toUpperCase()+p.title.slice(1)}</h4>
+                <p>{p.body.length>100?p.body.slice(0,100)+"...":p.body}</p>
+                <button onClick={()=>setPopup(p)}>Xem chi tiết</button>
+              </div>
+            )}
+          </div>
+          {popup && 
+            <div style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:"#0005"}}>
+              <div style={{background:"#fff",margin:"100px auto",padding:"20px",width:"300px"}}>
+                <h3>{popup.title}</h3>
+                <p>{popup.body}</p>
+                <button onClick={()=>setPopup(null)}>Đóng</button>
+              </div>
+            </div>}
+        </div>
+      )
+    }
+    ReactDOM.render(<App/>,document.getElementById("root"))
+  </script>
+</body>
+</html>

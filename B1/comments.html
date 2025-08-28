@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Comments</title>
+        <link rel="stylesheet" href="style.css" />
+        <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+        <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+        <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="text/babel">
+            function App() {
+                const [comments, setComments] = React.useState([]);
+                const [name, setName] = React.useState("");
+                const [email, setEmail] = React.useState("");
+                const [body, setBody] = React.useState("");
+                React.useEffect(() => {
+                    fetch(
+                        "https://jsonplaceholder.typicode.com/comments?postId=1"
+                    )
+                        .then((r) => r.json())
+                        .then((d) => setComments(d));
+                }, []);
+                function add(e) {
+                    e.preventDefault();
+                    let newC = { id: Math.random(), name, email, body };
+                    setComments([newC, ...comments]);
+                    setName("");
+                    setEmail("");
+                    setBody("");
+                }
+                return (
+                    <div>
+                        <h2>Comments</h2>
+                        <form onSubmit={add}>
+                            <input
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                placeholder="Name"
+                            />
+                            <input
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder="Email"
+                            />
+                            <input
+                                value={body}
+                                onChange={(e) => setBody(e.target.value)}
+                                placeholder="Comment"
+                            />
+                            <button>Gửi</button>
+                        </form>
+                        <ul>
+                            {comments.map((c) => (
+                                <li
+                                    key={c.id}
+                                    style={{
+                                        margin: "10px",
+                                        borderBottom: "1px solid #ccc",
+                                    }}
+                                >
+                                    <img
+                                        src={`https://ui-avatars.com/api/?name=${c.name}&background=random`}
+                                        width="40"
+                                    />
+                                    <p>
+                                        <b>{c.name}</b> ({c.email})
+                                    </p>
+                                    <p>{c.body}</p>
+                                    <p>
+                                        <i>2 giờ trước</i>
+                                    </p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                );
+            }
+            ReactDOM.render(<App />, document.getElementById("root"));
+        </script>
+    </body>
+</html>
